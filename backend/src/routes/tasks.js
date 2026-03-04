@@ -5,9 +5,9 @@ const Task = require('../models/Task');
 router.get('/', async (req, res) => {
 
     try {
-        const after = req.query.after ? Date(req.query.after) : new Date(0);
+        const after = req.query.after ? new Date(req.query.after) : new Date(0);
 
-        const tasks = await Task.find({ createdAt: { $gt: after } }).sort({ createdAt: 1 }).limit(20);
+        const tasks = await Task.find({ createdAt: { $gt: after } }).sort({ createdAt: -1 }).limit(20);
 
         res.json(tasks);
 

@@ -13,7 +13,7 @@ connectDB();
 app.use('/api/tasks', taskRoutes);
 // Health check
 app.get('/health', (req, res) => {
-  res.json({ status: 'OK', timestamp: new Date().toISOString() });
+    res.json({ status: 'OK', timestamp: new Date().toISOString() });
 });
 app.use((req, res) => {
     res.status(404).json({ error: 'Route not found' });
