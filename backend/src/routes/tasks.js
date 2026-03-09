@@ -25,7 +25,7 @@ router.post('/simulate', async (req, res) => {
                 new Promise(async (resolve) => {
                     await new Promise(r => setTimeout(r, i * 5000));
                     const task = Task.create({
-                        title: `Task simulé n°${i + 1} du ${Date.now()}`,
+                        title: `Task simulé n°${i + 1} du ${Date.now().toLocaleString('fr-FR')}`,
                         status: ['todo', 'in_progress', 'done'][Math.floor(Math.random() * 3)]
                     });
                     resolve(task);
